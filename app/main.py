@@ -15,7 +15,7 @@ app = FastAPI(
 async def health_check() -> JSONResponse:
     try:
         db_ok = await check_db_connection()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - health check returns 503 on any failure
         return JSONResponse(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             content={
